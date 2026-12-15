@@ -112,7 +112,7 @@ write_settings() {
   if [ -n "$drift" ] && [ "${FORCE:-}" != "true" ]; then
     echo "  live settings.json changed since the last build:"
     echo "$drift" | sed 's/^/    /'
-    echo "  move these into global/settings.base.json or $OVERLAY, or rerun with FORCE=true"
+    echo "  move these into global/settings.base.json or $OVERLAY, or rerun with flow update agent:global -- --force=true"
     exit 1
   fi
   mkdir -p "$STATE_DIR"

@@ -62,7 +62,6 @@
     "ask": [
       "Bash(git reset --hard *)",
       "Bash(git clean *)",
-      "Bash(gh pr merge *)",
       "Bash(gh pr ready *)",
       "Bash(gh release *)",
       "Bash(gh repo delete *)"

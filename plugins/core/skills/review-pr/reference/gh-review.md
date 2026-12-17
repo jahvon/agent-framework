@@ -47,7 +47,9 @@ gh api \
 
 ### Field notes
 
-- **`event`**: `REQUEST_CHANGES` if a comment-only 🔴 remains; else `COMMENT`. Use `APPROVE` only if
+- **`event`**: `REQUEST_CHANGES` if a comment-only 🔴 remains; else `COMMENT`. On a PR authored by
+  the signed-in gh user, GitHub returns 422 for `REQUEST_CHANGES` and `APPROVE`; use `COMMENT`.
+  Use `APPROVE` only if
   clean and the user asks you to approve. Omit `event` to leave it **pending**
   (a draft you submit later) — useful if the user wants to eyeball it in the
   GitHub UI first.

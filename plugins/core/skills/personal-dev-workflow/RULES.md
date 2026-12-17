@@ -22,6 +22,7 @@ Hard requirements unless marked *(default)*; a repo's own convention overrides a
 - **R-PR-05** — Related follow-ups go on the current branch and PR. Aim for one PR per ticket; don't open tiny or stacked PRs for work that shares files with an open PR.
 - **R-PR-06** — Before pushing to an existing PR's branch, check it's still open (`gh pr view <n> --json state`). If it merged, branch fresh from `origin/main` and open a new PR.
 - **R-PR-07** — Never cite rule IDs in commit messages or PR descriptions. State the reason in plain words.
+- **R-PR-08** — Merge only through `flow exec system/git:ship -- --merge`, and only when its merge policy allows it. Where the policy is auto (Jahvon's and flowexec repos, outside `.ship.yaml` deploy paths), merge on green CI once he approved the plan. Where it's on-ask, merge only if he authorized merging for this task ("merge this PR when it's done", "see it through", "deliver it"). Whenever he gave such words, pass them verbatim as `--authorization`; the tool quotes them in the PR body. Never paraphrase them, infer them, or carry them over from another task. On exit 5 (on-ask, no authorization), stop and ask. Marking the PR ready as part of that merge is the one exception to `R-PR-02`.
 
 ## Git (R-GIT)
 

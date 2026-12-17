@@ -50,6 +50,20 @@ All true before you hand the PR to Jahvon:
 - [ ] Description is history-clean; status comment has the status line, try-it commands, verified and not-verified
 - [ ] Delivers complete, working functionality (`R-PR-03`); if stacked, the stack was agreed and integrates end to end
 
+## Merging
+
+Merge only as `R-PR-08` allows, with `git:ship` run from the PR's checkout:
+
+```bash
+flow exec system/git:ship -- --merge --authorization='<Jahvon'"'"'s words, verbatim>'
+```
+
+- Copy his words exactly as he wrote them for this task. A summary or your own inference isn't an
+  authorization. Leave `--authorization` off when he hasn't said anything about merging.
+- Exit 5 means the repo or a changed deploy path is on-ask and you have no authorization. Put
+  `Needs you: merge` in the status line and stop.
+- During quiet hours the tool refuses to merge. Queue the merge in the handoff note for 08:00.
+
 ## Review feedback
 
 - Push new commits instead of force-pushing, so the delta is visible. Squash happens at merge.

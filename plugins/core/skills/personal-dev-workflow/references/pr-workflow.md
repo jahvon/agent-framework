@@ -2,7 +2,8 @@
 
 ## Opening
 
-- Open as a draft (`gh pr create --draft`, or the host's equivalent).
+- Open as a draft with `flow exec system/git:ship -- --title='...' --body-file=<file>`, which also
+  waits for CI. Re-run it to push updates, and pass `--body-file` again to replace the description.
 - Title in conventional-commit style with the ticket ID, e.g. `feat(api): retry on upstream timeout (ABC-123)`.
 - Never cite rule IDs (`R-…`) in commits or PR descriptions. State the reason in plain words.
 - The description squash-merges as the commit body on main, so it holds only what belongs in
@@ -60,9 +61,10 @@ flow exec system/git:ship -- --merge --authorization='<Jahvon'"'"'s words, verba
 
 - Copy his words exactly as he wrote them for this task. A summary or your own inference isn't an
   authorization. Leave `--authorization` off when he hasn't said anything about merging.
-- Exit 5 means the repo or a changed deploy path is on-ask and you have no authorization. Put
-  `Needs you: merge` in the status line and stop.
-- During quiet hours the tool refuses to merge. Queue the merge in the handoff note for 08:00.
+- Exit codes: 3 is red CI (it prints the `gh run view … --log-failed` command for each failed
+  check), and 4 is CI still running at `--timeout` (re-run it). 5 means the repo or a changed
+  deploy path is on-ask and you have no authorization: put `Needs you: merge` in the status line
+  and stop. 6 means quiet hours: queue the merge in the handoff note for 08:00.
 
 ## Review feedback
 

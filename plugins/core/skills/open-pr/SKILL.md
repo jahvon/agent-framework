@@ -20,8 +20,9 @@ Don't create a ticket just to have something to link.
 - **Ticket exists?** Link it in the footer: `Refs <ID>`, or `Fixes <ID>` to close it.
 - **No ticket, small and self-contained** (bug fix, typo, dependency bump, behavior-preserving
   refactor, doc update)? Open the PR with `No ticket` in the footer. That's a complete answer.
-- **No ticket, substantial** (a feature, a multi-package change, work with follow-ons)? Ask the
-  user whether to file one (`create-ticket` skill). Don't file it unprompted.
+- **No ticket, substantial** (a feature, a multi-package change, work with follow-ons)? In
+  Jahvon's repos it should have one from the start (`R-PLAN-11`); file it now if it doesn't.
+  Elsewhere, ask the user whether to file one (`create-ticket` skill).
 - **Project has no tracker?** Omit the footer entirely.
 
 ## Step 2 — One complete PR, or a stack for XL work
@@ -54,7 +55,8 @@ Fill the repo's `.github/pull_request_template.md` if it has one; otherwise use 
 `pr-workflow.md`. The description squash-merges as the commit body on main: Summary, Changes,
 and Design only. Status line, try-it commands, verification, and risks go in one status comment,
 edited in place. Never cite rule IDs (`R-…`) in the title, description, or commit messages; state
-the reason in plain words.
+the reason in plain words. Write it as if the repo were public, and keep the reasoning and
+back-and-forth on the ticket rather than the PR (`R-PR-09`).
 
 - **Title** becomes the squashed commit subject: Conventional Commits, imperative, no trailing
   period, ticket ID in parentheses when there is one — `fix(parser): reject empty refs (ENG-12)`.

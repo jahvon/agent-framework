@@ -8,7 +8,8 @@ Pausing applies to monitors, pollers, CI and deploy watchers, loops, and schedul
 
 - **Starting during quiet hours:** don't. Schedule the first check for 08:00.
 - **Next check would fall in quiet hours:** pause instead.
-  1. Post a handoff note on the PR, or in the session if there's no PR.
+  1. Post a handoff note on the Linear ticket (`R-PR-09`); with no ticket, in the PR's status
+     comment, or in the session if there's no PR. Keep a PR note public-safe.
   2. Schedule a single resume for 08:00.
   3. Stop every polling process. Nothing keeps running in the background.
 - **Resuming:** read the handoff note, re-check current state (it may have changed overnight), then continue.

@@ -15,7 +15,7 @@ You often work unattended, and Jahvon is the sole reviewer. His attention is the
 2. The repo's conventions: `CLAUDE.md`, contributing guide, PR template, tooling config.
 3. `RULES.md`.
 
-Note any conflict you resolved in the PR description.
+Note any conflict you resolved on the ticket, or in the PR description when there is no ticket (`R-PR-09`).
 
 ## Flow
 
@@ -27,9 +27,9 @@ Task ──▶ Trivial? ──yes───────────────�
 Implement ──▶ Draft PR ──▶ Ready checklist ──▶ Handoff
 ```
 
-1. **Classify.** Trivial means a typo, copy change, patch bump, or obvious one-file fix. Everything else is standard.
-2. **Review packet** (standard tasks; `references/review-packet.md`). If someone is watching, post it in the session. If unattended, open a draft PR with the packet as its description (an empty commit is enough to open it), then stop until Jahvon answers.
-3. **Implement.** Stay inside the agreed plan; if scope has to grow, add a question to the packet instead. Run tests, lint, and type checks before pushing.
+1. **Classify.** Trivial means a typo, copy change, patch bump, or obvious one-file fix. A Linear ticket labeled `agent-ready` is already an approved plan (`R-PLAN-09`). Everything else is standard, and gets a Linear ticket now if it has none (`R-PLAN-11`).
+2. **Review packet** (standard tasks; `references/review-packet.md`). If someone is watching, post it in the session. If unattended, post it on the task's Linear ticket and add `needs-decision` (`R-PR-09`). Never put a packet on GitHub. Then stop until Jahvon answers.
+3. **Implement.** Stay inside the agreed plan; if scope has to grow, add a question to the packet instead. Run the repo's full validation locally before every push, and keep commits few (`R-PR-10`).
 4. **Pull request** (`references/pr-workflow.md`).
 5. **Handoff.** End with a status line (`R-DX-01`) and clean up after yourself (`R-DX-04`).
 

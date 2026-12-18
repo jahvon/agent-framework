@@ -41,7 +41,7 @@ verify the whole stack integrates end to end, not just each PR alone.
 ```bash
 git switch -c <branch-2> <branch-1>
 git push -u origin <branch-2>
-gh pr create --base <branch-1> --title "..." --body "..."
+gh pr create --draft --base <branch-1> --title "..." --body-file <file>
 ```
 
 Each PR targets the previous branch as `--base`, stands alone for review, and states its
@@ -77,6 +77,10 @@ comment in place as things change rather than adding comments.
   why, footer carries the ticket.
 - Leave review routing to CODEOWNERS; don't remove auto-requested reviewers.
 - Open the draft PR without asking, attended or not, except during quiet hours (`R-MON-03`).
+- Push and open it with `flow exec system/git:ship -- --title='...' --body-file=<file>`. It refuses
+  the default branch, opens the draft against it, and waits for CI. Run it again after each push,
+  with a new `--body-file` to replace the description. A stacked PR is the exception: `git:ship`
+  always targets the default branch, so create it with the `gh pr create` above.
 - Follow-ups related to an open PR go on its branch (`R-PR-05`); before pushing to it, check it's
   still open (`R-PR-06`).
 - Run the ready checklist in `pr-workflow.md` before handing off.

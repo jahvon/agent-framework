@@ -81,7 +81,10 @@ is a fine outcome — say the PR conforms and post a short approving comment.
 - **Inline comments**: one per finding, all in a single API call — see `reference/gh-review.md`.
   Frame auto-fix items as handled ("I've corrected this in a follow-up commit; here's the
   pattern and why"). Describe comment-only fixes and leave them to the author.
-- **Event**: `REQUEST_CHANGES` only if a comment-only 🔴 remains; otherwise `COMMENT`.
+- **Event**: `REQUEST_CHANGES` only if a comment-only 🔴 remains; otherwise `COMMENT`. GitHub
+  rejects `REQUEST_CHANGES` and `APPROVE` on your own PR, and agent PRs are opened as the signed-in
+  gh user. When `author.login` matches `gh api user -q .login`, post `COMMENT` and open the summary
+  with **Changes requested** if a comment-only 🔴 remains.
 - Show the assembled review and **wait for explicit approval** before submitting.
 
 ## Phase 4 — Apply the auto-fix items, commit, push

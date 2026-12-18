@@ -5,7 +5,7 @@ Jahvon should be able to answer it in under five minutes. Omit sections that wou
 ## Unattended
 
 - Post it as one comment on the task's Linear ticket, starting with `**Agent:**`, and add the
-  `needs-decision` label. File a ticket for it if the task has none; never put a packet on GitHub.
+  `needs-decision` label. The task has a ticket from the start (`R-PLAN-11`); never put a packet on GitHub.
 - End it with how to hand it back: answer here, then remove `needs-decision`.
 - On pickup, read the comments after the packet. Those without `**Agent:**` are Jahvon's answers;
   `defaults` accepts every recommendation. Ask again only about what he left open, and work from

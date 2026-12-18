@@ -27,8 +27,8 @@ Task ──▶ Trivial? ──yes───────────────�
 Implement ──▶ Draft PR ──▶ Ready checklist ──▶ Handoff
 ```
 
-1. **Classify.** Trivial means a typo, copy change, patch bump, or obvious one-file fix. A Linear ticket labeled `agent-ready` is already an approved plan (`R-PLAN-09`). Everything else is standard.
-2. **Review packet** (standard tasks; `references/review-packet.md`). If someone is watching, post it in the session. If unattended, post it on the task's Linear ticket and add `needs-decision` (`R-PR-09`); with no ticket, file one for the packet (`create-ticket`). Never put a packet on GitHub. Then stop until Jahvon answers.
+1. **Classify.** Trivial means a typo, copy change, patch bump, or obvious one-file fix. A Linear ticket labeled `agent-ready` is already an approved plan (`R-PLAN-09`). Everything else is standard, and gets a Linear ticket now if it has none (`R-PLAN-11`).
+2. **Review packet** (standard tasks; `references/review-packet.md`). If someone is watching, post it in the session. If unattended, post it on the task's Linear ticket and add `needs-decision` (`R-PR-09`). Never put a packet on GitHub. Then stop until Jahvon answers.
 3. **Implement.** Stay inside the agreed plan; if scope has to grow, add a question to the packet instead. Run the repo's full validation locally before every push, and keep commits few (`R-PR-10`).
 4. **Pull request** (`references/pr-workflow.md`).
 5. **Handoff.** End with a status line (`R-DX-01`) and clean up after yourself (`R-DX-04`).

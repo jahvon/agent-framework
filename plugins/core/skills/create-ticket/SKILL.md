@@ -1,13 +1,14 @@
 ---
 name: create-ticket
-description: File a well-formed ticket (Linear or GitHub issue, per the repo's Project facts) when tracked work genuinely warrants one. Use when the user explicitly asks to file an issue, or when a discovery is substantial and out of scope enough to need tracking. Not for small self-contained work — that ships as a PR with no ticket.
+description: File a well-formed ticket (Linear or GitHub issue, per the repo's Project facts) when tracked work genuinely warrants one. Use when the user explicitly asks to file an issue, when starting non-trivial work in Jahvon's repos that has no ticket yet, or when a discovery is substantial and out of scope enough to need tracking. Not for small self-contained work — that ships as a PR with no ticket.
 ---
 
 # Create a Ticket
 
 The repo's `AGENTS.md` **Project facts** name the tracker (`linear`, `github`, or `none`), the
-ID prefix, and the default team. With `none`, don't file anything — mention the finding to the
-user instead.
+ID prefix, and the default team. In Jahvon's repos (`jahvon/*`, `flowexec/*`) without Project
+facts, the tracker is Linear, team DEV. Elsewhere, with `none`, don't file anything — mention the
+finding to the user instead.
 
 ## First: does this need a ticket at all?
 
@@ -18,6 +19,7 @@ A ticket is not a prerequisite for doing work. Filing one unprompted adds triage
 - The work is real but out of scope now and would otherwise be forgotten
 - It needs scheduling, prioritizing, or someone else to own it
 - It's substantial: a feature, a multi-package effort, work with follow-ons
+- Jahvon gave you non-trivial work in his repos and it has no ticket (`R-PLAN-11`)
 - A `brainstorm` session produced a multi-ticket plan
 
 **Don't create one when:**
@@ -27,11 +29,14 @@ A ticket is not a prerequisite for doing work. Filing one unprompted adds triage
 - You're unsure — mention it and let the user decide
 
 **Always confirm before creating.** Say what you'd file and why it needs tracking, then wait.
-Never file as a silent side effect, and never file several without showing the list first. The one
-exception is a job Jahvon set up to file tickets, such as the agent coordinator's follow-ups: it
-files within the cap he gave it, checks for duplicates first, and says on the source ticket what it
-opened. An unattended session that needs a review packet but has no ticket also files one, labeled
-`needs-decision`, to hold the packet (`references/review-packet.md` in `personal-dev-workflow`).
+Never file as a silent side effect, and never file several without showing the list first. Two
+exceptions, each checking for a duplicate first:
+
+- **Work Jahvon gave you** that has no ticket (`R-PLAN-11`): file one for it, In Progress and
+  assigned to him, and say its ID in the session. That covers an unattended session's review
+  packet too: it goes on that ticket, with `needs-decision`.
+- **A job Jahvon set up to file tickets**, such as the agent coordinator's follow-ups: it files
+  within the cap he gave it and says on the source ticket what it opened.
 
 In Linear, `agent-ready` means an agent can do it without asking anything; `needs-decision` means
 it waits on Jahvon and agents skip it (`R-PLAN-09`). Label a ticket `agent-ready` only when it says

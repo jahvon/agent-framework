@@ -22,7 +22,8 @@ Why this change exists and what it does, in 2–4 sentences. The diff shows the 
 Only what the Summary doesn't make obvious. Omit if empty.
 
 ## Design
-Mermaid diagram if architecture or data flow changed. Omit otherwise.
+Mermaid diagram, only when it helps review: a new component, a changed boundary or data flow,
+a multi-step or failure path (`R-PLAN-10`). Omit otherwise.
 ~~~
 
 Everything for the reviewer goes in **one status comment**, edited in place as things change:
@@ -49,7 +50,7 @@ Ticket: <ID> (decisions and reasoning are there)
 
 All true before you hand the PR to Jahvon:
 
-- [ ] Implementation matches the answered packet
+- [ ] Implementation matches the answered packet, or the `agent-ready` ticket
 - [ ] CI green: build, tests, lint, type checks
 - [ ] No debug code, stray files, or unrelated churn in the diff
 - [ ] Description is history-clean; status comment has the status line, try-it commands, verified and not-verified

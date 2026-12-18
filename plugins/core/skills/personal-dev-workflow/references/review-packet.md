@@ -1,7 +1,17 @@
 # Review Packet
 
-Jahvon should be able to answer it in under five minutes. Omit sections that would be empty. Unattended, it
-goes on the task's Linear ticket, where his answers and the decisions stay (`R-PR-09`).
+Jahvon should be able to answer it in under five minutes. Omit sections that would be empty.
+
+## Unattended
+
+- Post it as one comment on the task's Linear ticket, starting with `**Agent:**`, and add the
+  `needs-decision` label. File a ticket for it if the task has none; never put a packet on GitHub.
+- End it with how to hand it back: answer here, then remove `needs-decision`.
+- On pickup, read the comments after the packet. Those without `**Agent:**` are Jahvon's answers;
+  `defaults` accepts every recommendation. Ask again only about what he left open, and work from
+  the answers as the approved plan.
+
+## Template
 
 ```markdown
 ## Review packet: <task> (<ticket ID>)
@@ -12,9 +22,8 @@ goes on the task's Linear ticket, where his answers and the decisions stay (`R-P
 What you understood the task to be, in 1–2 sentences.
 
 ### Design
-<Diagram of the affected architecture or data flow, in the format its destination renders
-(`R-PLAN-08`): a ```text block when posted in the session, Mermaid on a Linear ticket or in a PR description.
-Mark new components and changed edges. If nothing structural changes, diagram the affected flow and say so.>
+<Only when a diagram helps decide (`R-PLAN-10`): a ```text block in the session, Mermaid on a Linear
+ticket. Mark new components and changed edges. Otherwise omit this section; the Plan carries it.>
 
 ### Questions
 1. <question> — **Recommended:** <default>. *Why:* <one line>.

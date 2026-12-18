@@ -27,7 +27,14 @@ A ticket is not a prerequisite for doing work. Filing one unprompted adds triage
 - You're unsure — mention it and let the user decide
 
 **Always confirm before creating.** Say what you'd file and why it needs tracking, then wait.
-Never file as a silent side effect, and never file several without showing the list first.
+Never file as a silent side effect, and never file several without showing the list first. The one
+exception is a job Jahvon set up to file tickets, such as the agent coordinator's follow-ups: it
+files within the cap he gave it, checks for duplicates first, and says on the source ticket what it
+opened.
+
+In Linear, `agent-ready` means an agent can do it without asking anything; `needs-decision` means
+it waits on Jahvon and agents skip it (`R-PLAN-09`). Label a ticket `agent-ready` only when it says
+what's wrong, where, and how to tell it's done.
 
 ## Filing it
 

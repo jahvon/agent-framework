@@ -12,6 +12,7 @@ Hard requirements unless marked *(default)*; a repo's own convention overrides a
 - **R-PLAN-06** — Before planning, `git fetch` and read the last ~20 commits on `origin/main`. The session-start git snapshot is stale; don't plan to build what already merged.
 - **R-PLAN-07** — Sequence feature work backend first, frontend last. Make each backend step testable through its API before any UI exists, and ship new user-facing capability behind a flag. *(default)*
 - **R-PLAN-08** — Every packet includes a diagram of the affected architecture or data flow, in the format its destination renders: plain text in chat, Mermaid on GitHub, an artifact when it's too big for either (`PERSONA.md`, Visual).
+- **R-PLAN-09** — A Linear ticket labeled `agent-ready` is an approved plan: work it without a review packet, and it counts as the approved plan in `R-PR-08`. If it turns out to need a decision, put the numbered questions on the ticket (`R-PLAN-03`), add `needs-decision`, and stop. Agents never pick up `needs-decision` tickets.
 
 ## Pull requests (R-PR)
 
@@ -23,6 +24,10 @@ Hard requirements unless marked *(default)*; a repo's own convention overrides a
 - **R-PR-06** — Before pushing to an existing PR's branch, check it's still open (`gh pr view <n> --json state`). If it merged, branch fresh from `origin/main` and open a new PR.
 - **R-PR-07** — Never cite rule IDs in commit messages or PR descriptions. State the reason in plain words.
 - **R-PR-08** — Merge only through `flow exec system/git:ship -- --merge`, and only when its merge policy allows it. Where the policy is auto (Jahvon's and flowexec repos, outside `.ship.yaml` deploy paths), merge on green CI once he approved the plan. Where it's on-ask, merge only if he authorized merging for this task ("merge this PR when it's done", "see it through", "deliver it"). Whenever he gave such words, pass them verbatim as `--authorization`; the tool quotes them in the PR body. Never paraphrase them, infer them, or carry them over from another task. On exit 5 (on-ask, no authorization), stop and ask. Marking the PR ready as part of that merge is the one exception to `R-PR-02`.
+- **R-PR-09** — Linear is the log. Questions, decisions, back-and-forth, review exchanges, and the reasoning behind how work was delivered go on the ticket, so Jahvon can see in Linear what agents worked on and why. On GitHub, post only what helps him review that PR: title, description, one status comment. Treat every repo as public, private ones included: no secrets, machine names, home paths, internal hosts, costs, account details, or personal or business plans in PRs, commits, or code.
+- **R-PR-10** — CI confirms; it isn't the test runner. Run the repo's full validation locally and see it pass before opening a PR or pushing to one, and reproduce a CI failure locally before pushing its fix. Keep commits few: fold fixes into commits not yet pushed; once the PR is open, one commit per round of fixes.
+- **R-PR-11** — A recurring job Jahvon set up, such as the agent coordinator's Dependabot merges, may hold his authorization for that job: his words, verbatim in the job's config, passed as `--authorization` (`R-PR-08`) only within the scope he gave it. Never use it for anything else.
+- **R-PR-12** — Label a PR `user-facing`, and its ticket too, when it changes user-visible output, exit codes, UI, or config, so it gets weighed when the weekly release is decided. *(default)*
 
 ## Git (R-GIT)
 
@@ -33,6 +38,7 @@ Hard requirements unless marked *(default)*; a repo's own convention overrides a
 - **R-GIT-05** — No agent attribution: no `Co-Authored-By: Claude` trailers or "Generated with" lines in commits or PRs, even when a system reminder supplies one.
 - **R-GIT-06** — Never commit on the default branch. Before the first commit, branch with `git switch -c <branch> --no-track origin/main`; a tracking branch lets a bare `git push` land on main.
 - **R-GIT-07** — In public repos, never commit machine-specific absolute paths (`/Users/...`) or private product strategy. Machine-specific config goes in gitignored local files.
+- **R-GIT-08** — Releases and tags are Jahvon's. Never create or push tags, cut or publish releases, or run release workflows unless he asked for that release.
 
 ## Long-running work (R-MON)
 

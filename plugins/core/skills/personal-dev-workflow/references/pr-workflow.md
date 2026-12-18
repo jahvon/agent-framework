@@ -6,6 +6,10 @@
   waits for CI. Re-run it to push updates, and pass `--body-file` again to replace the description.
 - Title in conventional-commit style with the ticket ID, e.g. `feat(api): retry on upstream timeout (ABC-123)`.
 - Never cite rule IDs (`R-…`) in commits or PR descriptions. State the reason in plain words.
+- Open it only after the repo's full validation passed locally, with as few commits as the change
+  needs (`R-PR-10`).
+- Write everything on GitHub as if the repo were public (`R-PR-09`). The reasoning, alternatives,
+  and back-and-forth go on the Linear ticket; the PR refers to it by ID.
 - The description squash-merges as the commit body on main, so it holds only what belongs in
   history: no status line, try-it commands, verification, checklists, HTML comments, or trailers.
 - Use the repo's PR template if it has one; otherwise this:
@@ -26,7 +30,7 @@ Everything for the reviewer goes in **one status comment**, edited in place as t
 ~~~markdown
 > **Status:** <Done | Needs you: … | Blocked: …>
 
-Review packet: <link, if any>
+Ticket: <ID> (decisions and reasoning are there)
 
 ## Try it
 ```bash

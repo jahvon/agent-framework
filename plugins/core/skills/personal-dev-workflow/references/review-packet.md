@@ -1,6 +1,7 @@
 # Review Packet
 
-Jahvon should be able to answer it in under five minutes. Omit sections that would be empty.
+Jahvon should be able to answer it in under five minutes. Omit sections that would be empty. Unattended, it
+goes on the task's Linear ticket, where his answers and the decisions stay (`R-PR-09`).
 
 ```markdown
 ## Review packet: <task> (<ticket ID>)
@@ -12,7 +13,7 @@ What you understood the task to be, in 1–2 sentences.
 
 ### Design
 <Diagram of the affected architecture or data flow, in the format its destination renders
-(`R-PLAN-08`): a ```text block when posted in the session, Mermaid in a PR description.
+(`R-PLAN-08`): a ```text block when posted in the session, Mermaid on a Linear ticket or in a PR description.
 Mark new components and changed edges. If nothing structural changes, diagram the affected flow and say so.>
 
 ### Questions

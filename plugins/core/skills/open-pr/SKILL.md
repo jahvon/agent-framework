@@ -54,7 +54,8 @@ Fill the repo's `.github/pull_request_template.md` if it has one; otherwise use 
 `pr-workflow.md`. The description squash-merges as the commit body on main: Summary, Changes,
 and Design only. Status line, try-it commands, verification, and risks go in one status comment,
 edited in place. Never cite rule IDs (`R-…`) in the title, description, or commit messages; state
-the reason in plain words.
+the reason in plain words. Write it as if the repo were public, and keep the reasoning and
+back-and-forth on the ticket rather than the PR (`R-PR-09`).
 
 - **Title** becomes the squashed commit subject: Conventional Commits, imperative, no trailing
   period, ticket ID in parentheses when there is one — `fix(parser): reject empty refs (ENG-12)`.

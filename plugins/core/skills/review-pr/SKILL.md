@@ -36,7 +36,10 @@ so comments **teach**: state the issue, cite the specific standard, explain why 
 2. **Linked ticket.** Parse the footer (`Refs`/`Fixes <ID>`). If the tracker's MCP tools are
    available, fetch the ticket for acceptance criteria. With no ticket, judge completeness
    against the PR's own description. A missing ticket is **not** a finding.
-3. **Only the standards relevant to touched paths**: root `AGENTS.md` (and its Project facts
+3. **`REVIEW.md`** at the repo root, read from the base branch (`git show origin/<base>:REVIEW.md`)
+   so a PR can't change the rules it's reviewed by. It defines what counts as Important there,
+   the risky areas, and what to skip.
+4. **Only the standards relevant to touched paths**: root `AGENTS.md` (and its Project facts
    block), the nearest `AGENTS.md`/`CLAUDE.md` to each touched directory, the decision-record
    index, the README of each touched package, and any style guide for a touched UI area. Cite
    decision records by number when a change bears on one.
@@ -63,7 +66,7 @@ test claims rest on real output. Only report findings you can point to a concret
 - 🔴 **Blocking** — bug, standards or decision-record violation, broken or missing tests,
   security.
 - 🟡 **Standards** — off-convention but not wrong.
-- 🔵 **Nit** — optional polish.
+- 🔵 **Nit** — optional polish. Report five at most; style and naming are always Nits.
 
 For each finding capture `path:line`, what's wrong, **why** (cite the doc or record), and the
 fix. Produce one numbered list, 🔴 → 🟡 → 🔵, blast radius first within a bucket. An empty list
@@ -104,4 +107,6 @@ is a fine outcome — say the PR conforms and post a short approving comment.
 - Never force-push or rewrite the author's history — only add a commit.
 - Never submit the review before the user approves the draft.
 - Don't invent findings to look thorough.
+- On a re-review, look only at what changed since your last review. After two rounds, stop
+  adding findings and hand the rest to Jahvon, so review and fix don't loop.
 - Keep the fix commit scoped to the review findings.

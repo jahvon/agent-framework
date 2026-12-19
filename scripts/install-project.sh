@@ -236,11 +236,12 @@ if [ "$FLOW" = "true" ]; then
   merge_json .mcp.json "$TMP/mcp.json"
 fi
 
-# PR template and decision-record scaffolding — only when absent.
+# PR template, review guide, and decision-record scaffolding — only when absent.
 render "$TPL/github/pull_request_template.md" "${FOOTER:+
 <!-- Ticket footer: \`Refs <ID>\` / \`Fixes <ID>\`, or \`No ticket\` for small self-contained work. -->
 $FOOTER}" "" > "$TMP/pr.md"
 add_if_absent .github/pull_request_template.md "$TMP/pr.md"
+add_if_absent REVIEW.md "$TPL/review/REVIEW.md"
 if [ -f "$DECISIONS_DIR" ]; then
   note "kept" "$DECISIONS_DIR (single-file decision log)"
 else

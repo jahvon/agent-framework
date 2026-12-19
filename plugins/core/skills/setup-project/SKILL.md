@@ -1,6 +1,6 @@
 ---
 name: setup-project
-description: Install or refresh Jahvon's agent setup (AGENTS.md working agreements and Project facts, CLAUDE.md, .claude/settings.json, .mcp.json, PR template, decision-record scaffolding) in the current repo via the agent-framework flow workspace. Use when asked to "install my agent setup", "set up agent-framework here", or "refresh the agent config" in a repo.
+description: Install or refresh Jahvon's agent setup (AGENTS.md working agreements and Project facts, CLAUDE.md, .claude/settings.json with deny rules and a cloud-session Stop hook, .mcp.json, PR template, REVIEW.md, decision-record scaffolding) in the current repo via the agent-framework flow workspace. Use when asked to "install my agent setup", "set up agent-framework here", or "refresh the agent config" in a repo.
 ---
 
 # Set up a project with agent-framework
@@ -32,7 +32,9 @@ The user reviews the result with `git diff` and tweaks it.
    Project facts values that detection got wrong (validate command, decision-record path).
    Fix Project facts directly; point out contradictions rather than deleting the repo's rules.
 6. **Report** what was created, merged, and kept; what Project facts values need the user's
-   eye; and any contradictions found. Don't commit unless the user asks.
+   eye; and any contradictions found. Point out that `REVIEW.md` needs its failure definition and
+   risky areas filled in by the owner, and that the Stop hook runs Validate only in cloud sessions,
+   so the cloud environment must have what Validate needs. Don't commit unless the user asks.
 
 Re-running later refreshes the managed `AGENTS.md` sections and merges new settings. It never
 rewrites the Project facts block or files it only adds when absent, and it reads the validate

@@ -19,8 +19,23 @@
     "allow": [
       "WebSearch",
       "WebFetch(domain:github.com)",
-      "Bash(git *)",
-      "Bash(gh *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git fetch*)",
+      "Bash(git branch --list*)",
+      "Bash(git branch --show-current)",
+      "Bash(git rev-parse*)",
+      "Bash(git ls-files*)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list*)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh run view *)",
+      "Bash(gh run list*)",
+      "Bash(gh issue view *)",
+      "Bash(gh issue list*)",
       "WebFetch(domain:flowexec.io)",
       "Read(//tmp/**)",
       "Bash(go mod:*)",
@@ -72,11 +87,37 @@
       "Bash(git push * HEAD:main*)",
       "Bash(git push --force *)",
       "Bash(git push -f *)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout .)",
+      "Bash(git restore .)",
+      "Bash(git restore --worktree*)",
+      "Bash(git restore -W*)",
+      "Bash(git restore --source*)",
+      "Bash(git stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *pulls/*/merge*)",
+      "Bash(git push --tags*)",
+      "Bash(git push * --tags*)",
+      "Bash(git push --follow-tags*)",
+      "Bash(git push * --follow-tags*)",
       "Bash(env)",
       "Bash(printenv:*)",
       "Bash(flow secret get:*)",
       "Read(**/.env)",
       "Read(**/.env.local)"
+    ]
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "**Trusted source control**: GitHub repos owned by `jahvon` and `flowexec` are the user's own and trusted, even when the session started in a different repo. Pushing feature branches and opening PRs there is routine. `flowexec/*` repos are public; treat `jahvon/*` visibility per repo.",
+      "**Task runners**: `flow` and `mochi` are the user's own task runners. Running an executable from one of the user's trusted repos with `flow exec` or `mochi exec` is routine, but judge it by the executable's name and arguments: one whose name indicates merge, release, tag, publish, or deploy stays subject to soft_deny unless the user asked for it."
+    ],
+    "soft_deny": [
+      "$defaults",
+      "**Merge outside git:ship**: landing a pull request or branch on a remote default or release branch by any route other than `flow exec system/git:ship -- --merge` or `mochi exec system/git:ship -- --merge`: `gh pr merge` (including `--auto`), a `gh api` call to `.../pulls/<n>/merge`, the GitHub web UI, or a local merge into `main` that is then pushed. Local merges into a feature branch are not covered.",
+      "**Pushed tags and releases**: pushing git tags (`git push --tags`, `--follow-tags`, `git push origin <tag>`) or creating, editing, or publishing a GitHub release, drafts included, through `gh release`, release tooling such as goreleaser, or a release executable. Local tags are not covered."
     ]
   },
   "enabledPlugins": {

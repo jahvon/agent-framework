@@ -6,6 +6,9 @@
   waits for CI. Re-run it to push updates, and pass `--body-file` again to replace the description.
 - Title in conventional-commit style with the ticket ID, e.g. `feat(api): retry on upstream timeout (ABC-123)`.
 - Never cite rule IDs (`R-…`) in commits or PR descriptions. State the reason in plain words.
+- Before opening a non-trivial PR, have a subagent with fresh context run `/code-review` on the
+  diff against the repo's `REVIEW.md`, then fix what it confirms. One round is enough. The agent
+  that wrote the code shouldn't be the only one reviewing it.
 - Open it only after the repo's full validation passed locally, with as few commits as the change
   needs (`R-PR-10`).
 - Write everything on GitHub as if the repo were public (`R-PR-09`). The reasoning, alternatives,

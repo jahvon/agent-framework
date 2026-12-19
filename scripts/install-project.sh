@@ -67,6 +67,7 @@ fact() {
 if [ -n "${VALIDATE:-}" ]; then VALIDATE_LINE="\`$VALIDATE\`"
 elif [ -n "$(fact Validate)" ]; then VALIDATE_LINE="\`$(fact Validate)\`"
 else VALIDATE_LINE="$(detect_validate)"; fi
+VALIDATE_CMD="$(sed -nE 's/^`([^`]+)`$/\1/p' <<<"$VALIDATE_LINE")"
 DECISIONS_DIR="${DECISIONS_DIR:-$(fact 'Decision records')}"
 DECISIONS_DIR="${DECISIONS_DIR:-$(detect_decisions_dir)}"
 DECISIONS_DIR="${DECISIONS_DIR%/}"
@@ -175,14 +176,14 @@ fi
 
 # .claude/settings.json
 jq -n \
-  --arg validate "$VALIDATE_LINE" --argjson flow "$FLOW" --argjson prettier "$PRETTIER" \
+  --arg validate "$VALIDATE_LINE" --arg cmd "$VALIDATE_CMD" --argjson flow "$FLOW" --argjson prettier "$PRETTIER" \
   --argjson plugins "$PLUGINS" --arg src "$MARKETPLACE_SOURCE" \
   --slurpfile hook "$TPL/prettier-hook.json" '
   {
     "$schema": "https://json.schemastore.org/claude-code-settings.json",
     permissions: {
       allow: (
-        [$validate | capture("^`(?<c>[^`]+)`$")?.c | "Bash(\(.):*)"]
+        [$validate | (capture("^`(?<c>[^`]+)`$")? | .c) | "Bash(\(.):*)"]
         + (if $flow then [
             "mcp__flow__get_info", "mcp__flow__list_workspaces", "mcp__flow__get_workspace",
             "mcp__flow__get_workspace_config", "mcp__flow__list_executables",
@@ -192,7 +193,13 @@ jq -n \
       ),
       deny: [
         "Bash(git push * main)", "Bash(git push * main *)", "Bash(git push * HEAD:main*)",
-        "Bash(git push --force *)", "Bash(git push -f *)", "Read(**/.env)", "Read(**/.env.local)"
+        "Bash(git push --force *)", "Bash(git push -f *)", "Read(**/.env)", "Read(**/.env.local)",
+        "Bash(git checkout -- *)", "Bash(git checkout .)", "Bash(git restore .)",
+        "Bash(git restore --worktree*)", "Bash(git restore -W*)", "Bash(git restore --source*)",
+        "Bash(git stash drop*)", "Bash(git stash clear*)", "Bash(gh pr merge *)", "Bash(gh api *pulls/*/merge*)",
+        "Bash(git push --tags*)", "Bash(git push * --tags*)",
+        "Bash(git push --follow-tags*)", "Bash(git push * --follow-tags*)",
+        "Edit(/.claude/hooks/**)", "Edit(/.claude/settings.json)", "Edit(/.claude/settings.local.json)"
       ]
     }
   }
@@ -204,10 +211,24 @@ jq -n \
       enabledPlugins: ({ "core@jahvon": true } + (if $flow then { "flow@jahvon": true } else {} end))
     } else {} end)
   + (if $prettier then $hook[0] else {} end)
+  # Set after the merges above: `+` replaces a whole top-level key, so the prettier hook would drop it.
+  | if $cmd != "" then .hooks.Stop = [{ hooks: [{
+      type: "command", command: "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/on-stop.sh\"", timeout: 600
+    }] }] else . end
 ' > "$TMP/settings.json"
 jq -e 'type == "object" and has("permissions")' "$TMP/settings.json" >/dev/null \
   || { echo "internal error: generated settings.json is empty" >&2; exit 1; }
 merge_json .claude/settings.json "$TMP/settings.json"
+
+# Stop hook: validation that must pass before a cloud session may finish.
+if [ -n "$VALIDATE_CMD" ]; then
+  s="$(cat "$TPL/hooks/on-stop.sh")"
+  printf '%s\n' "${s//\{\{VALIDATE_CMD\}\}/$(printf '%q' "$VALIDATE_CMD")}" > "$TMP/on-stop.sh"
+  label="update"; [ -f .claude/hooks/on-stop.sh ] || label="create"
+  put .claude/hooks/on-stop.sh "$TMP/on-stop.sh" "$label"
+else
+  note "skipped" ".claude/hooks/on-stop.sh (no Validate command)"
+fi
 
 # .mcp.json — the flow server, in the shape flow's own docs publish.
 if [ "$FLOW" = "true" ]; then
@@ -215,11 +236,12 @@ if [ "$FLOW" = "true" ]; then
   merge_json .mcp.json "$TMP/mcp.json"
 fi
 
-# PR template and decision-record scaffolding — only when absent.
+# PR template, review guide, and decision-record scaffolding — only when absent.
 render "$TPL/github/pull_request_template.md" "${FOOTER:+
 <!-- Ticket footer: \`Refs <ID>\` / \`Fixes <ID>\`, or \`No ticket\` for small self-contained work. -->
 $FOOTER}" "" > "$TMP/pr.md"
 add_if_absent .github/pull_request_template.md "$TMP/pr.md"
+add_if_absent REVIEW.md "$TPL/review/REVIEW.md"
 if [ -f "$DECISIONS_DIR" ]; then
   note "kept" "$DECISIONS_DIR (single-file decision log)"
 else

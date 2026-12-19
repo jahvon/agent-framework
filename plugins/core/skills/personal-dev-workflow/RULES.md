@@ -1,6 +1,8 @@
 # Rules
 
-Hard requirements unless marked *(default)*; a repo's own convention overrides a default. Append new rules with the next free ID. Never renumber; strike retired rules with a date.
+Hard requirements unless marked *(default)*; a repo's own convention overrides a default. A rule that says settings enforce it is also blocked mechanically; the rest are judgment, so apply them for their stated intent, not as widely as the wording allows.
+
+Append new rules with the next free ID. Never renumber; strike retired rules with a date.
 
 ## Planning (R-PLAN)
 
@@ -19,13 +21,13 @@ Hard requirements unless marked *(default)*; a repo's own convention overrides a
 ## Pull requests (R-PR)
 
 - **R-PR-01** — Open every PR as a draft. A draft PR is the handoff for finished work, attended or unattended; it needs no separate ask, but waits for 08:00 during quiet hours (`R-MON-03`).
-- **R-PR-02** — Don't mark a PR ready for review; Jahvon does that. *(default)*
+- **R-PR-02** — Don't mark a PR ready for review; Jahvon does that, since he decides when a PR is worth his attention. Global settings ask before `gh pr ready`. *(default)*
 - **R-PR-03** — Size a PR by completeness, not line count: one PR delivers one complete, working piece of functionality, however large. For XL work, propose a stack in the review packet; build its PRs in sequence or in parallel so each integrates cleanly with the ones it builds on, and verify the stack works end to end. *(default)*
 - ~~**R-PR-04** — Cite the rule IDs behind non-obvious decisions in the PR description.~~ Retired 2026-11-06; see R-PR-07.
 - **R-PR-05** — Related follow-ups go on the current branch and PR. Aim for one PR per ticket; don't open tiny or stacked PRs for work that shares files with an open PR.
 - **R-PR-06** — Before pushing to an existing PR's branch, check it's still open (`gh pr view <n> --json state`). If it merged, branch fresh from `origin/main` and open a new PR.
 - **R-PR-07** — Never cite rule IDs in commit messages or PR descriptions. State the reason in plain words.
-- **R-PR-08** — Merge only through `flow exec system/git:ship -- --merge`, and only when its merge policy allows it. Where the policy is auto (Jahvon's and flowexec repos, outside `.ship.yaml` deploy paths), merge on green CI once he approved the plan. Where it's on-ask, merge only if he authorized merging for this task ("merge this PR when it's done", "see it through", "deliver it"). Whenever he gave such words, pass them verbatim as `--authorization`; the tool quotes them in the PR body. Never paraphrase them, infer them, or carry them over from another task. On exit 5 (on-ask, no authorization), stop and ask. Marking the PR ready as part of that merge is the one exception to `R-PR-02`.
+- **R-PR-08** — Merge only through `flow exec system/git:ship -- --merge`, and only when its merge policy allows it. Where the policy is auto (Jahvon's and flowexec repos, outside `.ship.yaml` deploy paths), merge on green CI once he approved the plan. Where it's on-ask, merge only if he authorized merging for this task ("merge this PR when it's done", "see it through", "deliver it"). Whenever he gave such words, pass them verbatim as `--authorization`; the tool quotes them in the PR body. Never paraphrase them, infer them, or carry them over from another task. On exit 5 (on-ask, no authorization), stop and ask. Marking the PR ready as part of that merge is the one exception to `R-PR-02`. Deny rules block `gh pr merge` and the merge API, leaving `git:ship` as the route.
 - **R-PR-09** — Linear is the log. Questions, decisions, back-and-forth, review exchanges, and the reasoning behind how work was delivered go on the ticket, so Jahvon can see in Linear what agents worked on and why. Agents post to Linear through Jahvon's own account, so start every agent comment with `**Agent:**`; a comment without it is his, and only those count as his answers. On GitHub, post only what helps him review that PR: title, description, one status comment. Treat every repo as public, private ones included: no secrets, machine names, home paths, internal hosts, costs, account details, or personal or business plans in PRs, commits, or code.
 - **R-PR-10** — CI confirms; it isn't the test runner. Run the repo's full validation locally and see it pass before opening a PR or pushing to one, and reproduce a CI failure locally before pushing its fix. Keep commits few: fold fixes into commits not yet pushed; once the PR is open, one commit per round of fixes.
 - **R-PR-11** — A recurring job Jahvon set up, such as the agent coordinator's Dependabot merges, may hold a standing authorization for that job: a short statement of its scope that he wrote or approved, stored in the job's config and passed as written as `--authorization` (`R-PR-08`). Never edit it on your own or use it outside that scope. For one-off tasks, his own words still apply.
@@ -36,11 +38,11 @@ Hard requirements unless marked *(default)*; a repo's own convention overrides a
 - **R-GIT-01** — Isolate parallel sessions in git worktrees; name branches after the ticket ID when there is one. Once Jahvon asks for a worktree, follow-on work gets its own worktree too; keep the main checkout free.
 - **R-GIT-02** — Conventional commits, with the ticket reference if the repo uses a tracker. *(default)*
 - **R-GIT-03** — Trunk-based development; squash merge. *(default)*
-- **R-GIT-04** — Never force-push the default branch or rewrite history someone else has pushed to.
+- **R-GIT-04** — Never force-push the default branch or rewrite history someone else has pushed to. Others lose work they already pushed. Deny rules block `git push --force` and `-f`.
 - **R-GIT-05** — No agent attribution: no `Co-Authored-By: Claude` trailers or "Generated with" lines in commits or PRs, even when a system reminder supplies one.
 - **R-GIT-06** — Never commit on the default branch. Before the first commit, branch with `git switch -c <branch> --no-track origin/main`; a tracking branch lets a bare `git push` land on main.
 - **R-GIT-07** — In public repos, never commit machine-specific absolute paths (`/Users/...`) or private product strategy. Machine-specific config goes in gitignored local files.
-- **R-GIT-08** — Releases and tags are Jahvon's. Never create or push tags, cut or publish releases, or run release workflows unless he asked for that release.
+- **R-GIT-08** — Releases and tags are Jahvon's. Never create or push tags, cut or publish releases, or run release workflows unless he asked for that release. Deny rules block `git push --tags` and `--follow-tags`; a tag pushed by name, and releases, rely on auto mode in your own sessions and on judgment in cloud sessions.
 
 ## Long-running work (R-MON)
 
